@@ -1,0 +1,42 @@
+/home/va11062new/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+ENV {'device_type': 'npu', 'torch': '2.13.0+cpu', 'torch_npu': '2.13.0.post1+dev20261216', 'ascend_rt_visible': '12', 'attention_backend': 'TORCH_SDPA'}
+ALLOCATOR selected vllm_ascend.device_allocator.camem CaMemAllocator
+GENERIC allocator unavailable: RuntimeError Sleep mode allocator is not available on platform NPUPlatform (device_type=npu).
+NPU_MEM baseline: free=65354448896 total=65787658240
+/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+INFO 12-29 07:50:11 [config.py:642] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/home/va11062new/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-29 07:50:11 [config.py:549] [vllm-ascend] [observability] - [runtime_config] path=/home/va11062new/runtime/config/runtime_config.json explicit_path=False report_dir=/home/va11062new/runtime/report hot_reload=False persisted=False
+INFO 12-29 07:50:11 [config.py:563] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-29 07:50:12 [logger.py:163] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+[rank0]:[W1229 07:50:13.208388411 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+Loading weights:   0%|          | 0/13 [00:00<?, ?it/s]Loading weights: 100%|██████████| 13/13 [00:00<00:00, 31554.37it/s]
+Cannot initialize model with low cpu memory usage because `accelerate` was not found in the environment. Defaulting to `low_cpu_mem_usage=False`. It is strongly recommended to install `accelerate` for faster and less memory-intense model loading. You can do so with: 
+```
+pip install accelerate
+```
+.
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 97.67it/s]
+/home/va11062new/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+INIT ok in 26.6s
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 228.46it/s]
+GENERATE before: image=/home/anima_e2e/before.png size=(64, 64) sha256_16=5cb0b6ab788c3492
+SLEEP level=1 [OmniACK(task_id='ed1edf35-58d6-46b1-90ce-15b1ced6affb', status='SUCCESS', stage_id=0, rank=0, freed_bytes=117440512, metadata={'source': 'Platform_Ascend910_9382', 'total_freed_gib': '0.11', 'allocator_freed_gib': '0.00', 'physical_freed_gib': '0.11', 'rank_residual_gib': '0.59'}, error_msg=None)]
+WAKE level=1 ok
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 340.83it/s]
+GENERATE after_l1: image=/home/anima_e2e/after_l1.png size=(64, 64) sha256_16=5cb0b6ab788c3492
+SLEEP level=2 [OmniACK(task_id='3cd7d97c-9d4d-4b02-9402-13fc1f67add5', status='SUCCESS', stage_id=0, rank=0, freed_bytes=2355200, metadata={'source': 'Platform_Ascend910_9382', 'total_freed_gib': '0.00', 'allocator_freed_gib': '0.00', 'physical_freed_gib': '0.00', 'rank_residual_gib': '0.63'}, error_msg=None)]
+WAKE level=2 unsupported: wake_up() after sleep(level=2) is not yet implemented: weights may have been discarded from GPU and reloading from disk is not yet supported. Use sleep(level=1) instead, which offloads weights to CPU RAM and supports fast DMA restore. AR-only callers that rewrite every weight after wake (RL weight sync) can set VLLM_OMNI_AR_SLEEP_DISCARD_WEIGHTS=1.
+RESULT {'before': '5cb0b6ab788c3492', 'after_l1': '5cb0b6ab788c3492', 'after_l2': None, 'same_l1': True, 'same_l2': None}
+SHUTDOWN ok
+NPU_MEM after_shutdown: free=65115070464 total=65787658240
